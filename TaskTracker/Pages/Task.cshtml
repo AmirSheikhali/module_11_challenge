@@ -1,0 +1,33 @@
+@page
+@model TasksModel
+
+<h2>Add Task</h2>
+
+@if (TempData["Message"] != null)
+{
+    <p style="color:green">@TempData["Message"]</p>
+}
+
+<form method="post">
+
+    <label>Title:</label><br />
+    <input asp-for="Task.Title" />
+    <span asp-validation-for="Task.Title" style="color:red"></span>
+
+    <br /><br />
+
+    <label>Description:</label><br />
+    <textarea asp-for="Task.Description"></textarea>
+    <span asp-validation-for="Task.Description" style="color:red"></span>
+
+    <br /><br />
+
+    <label>Priority (1-5):</label><br />
+    <input asp-for="Task.Priority" type="number" />
+    <span asp-validation-for="Task.Priority" style="color:red"></span>
+
+    <br /><br />
+
+    <button type="submit">Add Task</button>
+
+</form>
